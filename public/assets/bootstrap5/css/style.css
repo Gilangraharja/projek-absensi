@@ -1,0 +1,85 @@
+/* Variables */
+:root{
+    --sidebar-width: 220px;
+    --primary-color: #0d3b66;
+    --accent-color: #0d6efd;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f8fafc;
+}
+
+/* Sidebar layout */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 100vh;
+    width: var(--sidebar-width);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Main content should account for sidebar width */
+.flex-grow-1 {
+    margin-left: var(--sidebar-width);
+    transition: margin-left 0.2s ease;
+}
+
+/* Styling untuk item yang aktif */
+.sidebar-active {
+    background-color: var(--accent-color) !important; /* Biru Utama Bootstrap */
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+/* Styling untuk teks default item navigasi */
+.nav-link {
+    color: #6c757d; /* Warna abu-abu sekunder */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect untuk item non-aktif */
+.nav-link:not(.sidebar-active):hover {
+    background-color: #e9ecef; /* Abu-abu sangat muda saat di-hover */
+    color: #495057 !important; /* Teks sedikit lebih gelap saat di-hover */
+}
+
+/* Pastikan warna ikon di item aktif tetap putih */
+.sidebar-active i {
+    color: #ffffff !important;
+}
+
+/* Buttons and colors */
+.btn-primary {
+    background-color: #002b5b;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #001f40;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+input.form-control {
+    border-radius: 8px;
+}
+
+/* Responsive: pada layar kecil, sidebar menjadi top bar dan konten mengisi penuh */
+@media (max-width: 767.98px) {
+    #sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .flex-grow-1 {
+        margin-left: 0;
+    }
+}
+

@@ -1,0 +1,84 @@
+/* ======================== */
+/* Pengaturan Global & Sidebar Utama */
+/* ======================== */
+:root {
+    --sidebar-width: 220px;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    margin: 0;
+}
+
+#sidebar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 100vh;
+    width: var(--sidebar-width); /* Lebar Sidebar yang Ramping */
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+#main-content {
+    width: calc(100% - var(--sidebar-width)); /* Konten mengambil sisa lebar */
+}
+
+
+/* ======================== */
+/* Styling Navigasi Item (Sub Menu) */
+/* ======================== */
+.nav-link {
+    color: #6c757d;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+    padding-left: 0.75rem !important; /* Padding horizontal ringkas */
+}
+
+/* Hover effect untuk item non-aktif */
+.nav-link:not(.sidebar-active):hover {
+    background-color: #e9ecef;
+    color: #495057 !important;
+}
+
+/* Styling untuk item yang aktif (Biru Solid) */
+.sidebar-active {
+    background-color: #0d6efd !important;
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+/* Pastikan warna ikon di item aktif tetap putih */
+.sidebar-active i {
+    color: #ffffff !important;
+}
+
+/* ======================== */
+/* Penyesuaian Warna Dasar (Opsional) */
+/* ======================== */
+.btn-primary {
+    background-color: #002b5b;
+    border: none;
+}
+.bg-primary {
+    background-color: #0d3b66 !important;
+}
+
+/* Responsive: jadikan sidebar full-width di layar kecil */
+@media (max-width: 767.98px) {
+    :root { --sidebar-width: 100%; }
+
+    #sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    #main-content {
+        width: 100%;
+    }
+}
